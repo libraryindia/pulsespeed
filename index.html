@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PULSE SPEED | 30s Real-Time Speed Test</title>
+<title>PULSE SPEED | Internet Speed Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -11,33 +11,31 @@
 
 <style>
 :root{
-    --bg: #f8fafc;
+    /* DEFAULT DARK MODE */
+    --bg: #080d14;
+    --card: #0e1823;
+    --surface: #142332;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #14b8a6;
+    --accent-glow: rgba(20, 184, 166, 0.35);
+    --accent-bg: rgba(20, 184, 166, 0.12);
+    --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.light-mode{
+    --bg: #f3f6fa;
     --card: #ffffff;
     --surface: #f1f5f9;
     --text: #0f172a;
     --muted: #64748b;
-    --border: #e2e8f0;
-    /* Default Accent: Neon Teal */
+    --border: rgba(15, 23, 42, 0.08);
     --accent: #0d9488;
-    --accent-bright: #14b8a6;
-    --accent-glow: rgba(20, 184, 166, 0.28);
-    --accent-soft: rgba(20, 184, 166, 0.12);
+    --accent-glow: rgba(13, 148, 136, 0.25);
+    --accent-bg: rgba(13, 148, 136, 0.08);
+    --card-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
 }
-
-body.dark-mode{
-    --bg: #070d12;
-    --card: #0e1720;
-    --surface: #14222f;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #1e3142;
-}
-
-/* Dynamic Speed Tier Themes: Yellow -> Yellow-Green -> Neon Green -> Neon Teal */
-body.tier-slow { --accent: #ca8a04; --accent-bright: #facc15; --accent-glow: rgba(250, 204, 21, 0.35); --accent-soft: rgba(250, 204, 21, 0.14); }
-body.tier-mid  { --accent: #65a30d; --accent-bright: #a3e635; --accent-glow: rgba(163, 230, 53, 0.35); --accent-soft: rgba(163, 230, 53, 0.14); }
-body.tier-fast { --accent: #16a34a; --accent-bright: #4ade80; --accent-glow: rgba(74, 222, 128, 0.35); --accent-soft: rgba(74, 222, 128, 0.14); }
-body.tier-ultra{ --accent: #0d9488; --accent-bright: #2dd4bf; --accent-glow: rgba(45, 212, 191, 0.38); --accent-soft: rgba(45, 212, 191, 0.15); }
 
 *{
     margin:0;
@@ -57,32 +55,30 @@ html, body{
     transition:background 0.4s ease, color 0.35s ease;
 }
 
-/* Soft ambient top glow */
 .ambient-glow{
     position:fixed;
     top:-120px;
     left:50%;
     transform:translateX(-50%);
-    width:720px;
+    width:700px;
     max-width:100vw;
     height:340px;
     background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-    filter:blur(65px);
+    filter:blur(75px);
     pointer-events:none;
     z-index:0;
-    transition:background 0.5s ease;
 }
 
 .wrapper{
     position:relative;
     z-index:1;
-    max-width:780px;
+    max-width:1150px;
     margin:0 auto;
-    padding:20px 16px 36px;
+    padding:20px 20px 36px;
     min-height:100vh;
     display:flex;
     flex-direction:column;
-    gap:20px;
+    gap:22px;
 }
 
 /* HEADER */
@@ -96,96 +92,175 @@ header{
     display:flex;
     align-items:center;
     gap:10px;
-    font-size:22px;
+    font-size:23px;
     font-weight:700;
-    letter-spacing:0.3px;
 }
 
 .brand-icon{
     width:36px;
     height:36px;
     border-radius:10px;
-    background:var(--accent-bright);
+    background:var(--accent);
     color:#061214;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:17px;
-    box-shadow:0 4px 16px var(--accent-glow);
-    transition:0.4s;
+    font-size:18px;
+    box-shadow:0 0 14px var(--accent-glow);
 }
 
-.brand span{ color:var(--accent); transition:0.4s; }
+.brand span{ color:var(--accent); }
 
 .theme-btn{
     display:inline-flex;
     align-items:center;
     gap:8px;
-    padding:9px 14px;
+    padding:10px 16px;
     border-radius:30px;
     border:1px solid var(--border);
     background:var(--card);
     color:var(--text);
-    font-size:13px;
+    font-size:13.5px;
     font-weight:600;
     cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
     transition:0.25s;
 }
 
 .theme-btn:hover{
-    border-color:var(--accent-bright);
-    color:var(--accent);
+    border-color:var(--accent);
 }
 
-/* MAIN TEST CARD */
-.test-card{
+/* DESKTOP SPLIT LAYOUT */
+.main-layout{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:24px;
+    align-items:stretch;
+}
+
+/* LEFT SIDE: DEVELOPER SPOTLIGHT */
+.dev-panel{
     background:var(--card);
     border:1px solid var(--border);
     border-radius:26px;
-    padding:28px 22px 24px;
-    box-shadow:0 16px 45px rgba(15, 23, 42, 0.06);
-    text-align:center;
-    transition:background 0.4s, border-color 0.4s;
-}
-
-body.dark-mode .test-card{
-    box-shadow:0 16px 45px rgba(0, 0, 0, 0.35);
-}
-
-.status-row{
+    overflow:hidden;
+    box-shadow:var(--card-shadow);
     display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:14px;
-}
-
-.tier-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    padding:7px 15px;
-    border-radius:30px;
-    background:var(--accent-soft);
-    color:var(--accent);
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:0.8px;
-    text-transform:uppercase;
+    flex-direction:column;
     transition:0.4s;
 }
 
-body.dark-mode .tier-pill{
-    color:var(--accent-bright);
+.dev-img-container{
+    position:relative;
+    flex:1;
+    min-height:380px;
+    background:#070d14;
+}
+
+.dev-img-container img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top center;
+    display:block;
+}
+
+.dev-overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:linear-gradient(to top, rgba(14,24,35,0.98) 0%, rgba(14,24,35,0.7) 50%, transparent 100%);
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+body.light-mode .dev-overlay{
+    background:linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+}
+
+.dev-tag{
+    align-self:flex-start;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-bg);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:4px;
+}
+
+.dev-name{
+    font-size:22px;
+    font-weight:700;
+}
+
+.dev-desc{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.dev-social{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+}
+
+.dev-social i{
+    color:#e1306c;
+    font-size:17px;
+}
+
+/* RIGHT SIDE: SPEED TEST INTERFACE */
+.test-panel{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:26px;
+    padding:30px 24px;
+    box-shadow:var(--card-shadow);
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+    transition:0.4s;
+}
+
+.test-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:6px 14px;
+    border-radius:20px;
+    background:var(--accent-bg);
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
 }
 
 .timer-pill{
     display:inline-flex;
     align-items:center;
     gap:6px;
-    padding:7px 13px;
-    border-radius:30px;
+    padding:6px 12px;
+    border-radius:20px;
     background:var(--surface);
     color:var(--muted);
     font-family:'JetBrains Mono', monospace;
@@ -193,31 +268,12 @@ body.dark-mode .tier-pill{
     font-weight:700;
 }
 
-/* PROGRESS BAR (30s total) */
-.progress-wrap{
-    width:100%;
-    max-width:460px;
-    height:7px;
-    background:var(--surface);
-    border-radius:10px;
-    overflow:hidden;
-    margin:0 auto 18px;
-}
-
-.progress-fill{
-    height:100%;
-    width:0%;
-    background:linear-gradient(90deg, #facc15, #a3e635, #2dd4bf);
-    border-radius:10px;
-    transition:width 0.2s linear;
-}
-
 /* GAUGE */
-.gauge-wrap{
+.gauge-box{
     position:relative;
-    width:265px;
-    height:265px;
-    margin:0 auto 10px;
+    width:250px;
+    height:250px;
+    margin:0 auto;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -232,17 +288,17 @@ body.dark-mode .tier-pill{
 .gauge-track{
     fill:none;
     stroke:var(--surface);
-    stroke-width:15;
+    stroke-width:14;
     stroke-linecap:round;
 }
 
 .gauge-progress{
     fill:none;
-    stroke:var(--accent-bright);
-    stroke-width:15;
+    stroke:var(--accent);
+    stroke-width:14;
     stroke-linecap:round;
     filter:drop-shadow(0 0 8px var(--accent-glow));
-    transition:stroke-dashoffset 0.14s linear, stroke 0.4s ease;
+    transition:stroke-dashoffset 0.12s linear;
 }
 
 .gauge-center{
@@ -252,12 +308,12 @@ body.dark-mode .tier-pill{
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    padding-top:10px;
+    padding-top:12px;
 }
 
 .speed-value{
     font-family:'JetBrains Mono', monospace;
-    font-size:54px;
+    font-size:52px;
     font-weight:700;
     line-height:1;
     color:var(--text);
@@ -267,93 +323,112 @@ body.dark-mode .tier-pill{
     font-size:13px;
     font-weight:700;
     color:var(--accent);
-    letter-spacing:2px;
+    letter-spacing:1.5px;
     margin-top:6px;
 }
 
-body.dark-mode .speed-unit{
-    color:var(--accent-bright);
-}
-
-.phase-label{
-    font-size:12px;
+.phase-text{
+    font-size:11.5px;
     font-weight:600;
     color:var(--muted);
+    letter-spacing:1.2px;
     margin-top:8px;
     text-transform:uppercase;
-    letter-spacing:1.4px;
+}
+
+/* PROGRESS BAR */
+.progress-bar-container{
+    width:100%;
+    max-width:380px;
+    height:6px;
+    background:var(--surface);
+    border-radius:10px;
+    overflow:hidden;
+    margin:0 auto;
+}
+
+.progress-bar-fill{
+    width:0%;
+    height:100%;
+    background:var(--accent);
+    border-radius:10px;
+    transition:width 0.15s linear;
 }
 
 /* BUTTON */
 .go-btn{
-    margin:6px auto 22px;
-    padding:15px 44px;
+    align-self:center;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 38px;
     border:none;
-    border-radius:50px;
-    background:var(--accent-bright);
+    border-radius:30px;
+    background:var(--accent);
     color:#061214;
-    font-size:15.5px;
+    font-size:15px;
     font-weight:700;
-    letter-spacing:0.8px;
+    letter-spacing:0.5px;
     cursor:pointer;
-    box-shadow:0 8px 26px var(--accent-glow);
-    transition:transform 0.2s, background 0.35s, box-shadow 0.35s;
+    box-shadow:0 6px 20px var(--accent-glow);
+    transition:transform 0.2s, background 0.3s;
 }
 
 .go-btn:hover{ transform:translateY(-2px); }
 .go-btn:active{ transform:scale(0.96); }
 .go-btn:disabled{
-    opacity:0.55;
+    opacity:0.6;
     cursor:not-allowed;
     transform:none;
 }
 
-/* LIVE GRAPH */
+/* GRAPH */
 .graph-box{
     width:100%;
-    height:92px;
-    border-radius:14px;
-    background:var(--surface);
+    height:80px;
+    background:rgba(0, 0, 0, 0.15);
     border:1px solid var(--border);
+    border-radius:14px;
     overflow:hidden;
-    margin-bottom:20px;
+}
+
+body.light-mode .graph-box{
+    background:rgba(0, 0, 0, 0.02);
 }
 
 canvas#speedChart{
     width:100%;
     height:100%;
-    display:block;
 }
 
-/* STATS GRID */
+/* METRICS GRID */
 .stats-grid{
     display:grid;
     grid-template-columns:repeat(4,1fr);
     gap:12px;
-    margin-bottom:18px;
 }
 
-.stat-item{
+.stat-box{
     background:var(--surface);
     border:1px solid var(--border);
     border-radius:14px;
     padding:14px 10px;
+    text-align:center;
 }
 
-.stat-label{
+.stat-lbl{
     font-size:11px;
     font-weight:600;
     color:var(--muted);
     text-transform:uppercase;
     letter-spacing:0.8px;
-    margin-bottom:6px;
+    margin-bottom:5px;
 }
 
 .stat-val{
     font-family:'JetBrains Mono', monospace;
-    font-size:19px;
+    font-size:18px;
     font-weight:700;
-    color:var(--text);
 }
 
 .stat-val span{
@@ -362,132 +437,82 @@ canvas#speedChart{
     font-weight:500;
 }
 
-/* COLOR LEGEND */
-.color-legend{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:12px;
-    padding-top:16px;
-    border-top:1px solid var(--border);
-    font-size:11.5px;
-    font-weight:500;
-    color:var(--muted);
-}
-
-.legend-chip{
-    display:flex;
-    align-items:center;
-    gap:6px;
-}
-
-.dot{
-    width:10px;
-    height:10px;
-    border-radius:50%;
-}
-
-/* DEVELOPER CARD */
-.dev-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:16px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-    box-shadow:0 8px 25px rgba(15, 23, 42, 0.04);
-}
-
-.dev-profile{
-    display:flex;
-    align-items:center;
-    gap:14px;
-}
-
-.dev-avatar{
-    width:56px;
-    height:56px;
-    border-radius:50%;
-    object-fit:cover;
-    object-position:top center;
-    border:2.5px solid var(--accent-bright);
-    box-shadow:0 0 14px var(--accent-glow);
-}
-
-.dev-role{
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    font-size:11px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:1.2px;
-    color:var(--accent);
-}
-
-body.dark-mode .dev-role{
-    color:var(--accent-bright);
-}
-
-.dev-name{
-    font-size:16px;
-    font-weight:700;
-    color:var(--text);
-    margin-top:2px;
-}
-
-.dev-insta{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    padding:9px 15px;
-    border-radius:30px;
-    background:var(--surface);
-    color:var(--text);
-    text-decoration:none;
-    font-size:13px;
-    font-weight:600;
-    border:1px solid var(--border);
-    transition:0.25s;
-}
-
-.dev-insta:hover{
-    border-color:var(--accent-bright);
-    color:var(--accent);
-}
-
-.footer-note{
+/* FOOTER */
+footer{
     text-align:center;
-    font-size:12px;
+    font-size:12.5px;
     color:var(--muted);
     margin-top:auto;
 }
 
-@media(max-width:600px){
+/* ==============================================
+   MOBILE & TABLET RESPONSIVE (DEDICATED VIEW)
+   ============================================== */
+@media(max-width:850px){
+    .main-layout{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .dev-panel{
+        flex-direction:row;
+        align-items:center;
+        padding:14px;
+    }
+
+    .dev-img-container{
+        width:70px;
+        height:70px;
+        min-height:70px;
+        flex:none;
+        border-radius:50%;
+        border:2px solid var(--accent);
+        overflow:hidden;
+    }
+
+    .dev-overlay{
+        position:static;
+        background:none;
+        padding:0 0 0 14px;
+        flex:1;
+        justify-content:center;
+    }
+
+    .dev-tag{
+        padding:3px 7px;
+        font-size:9px;
+        margin-bottom:2px;
+    }
+
+    .dev-name{
+        font-size:16px;
+    }
+
+    .dev-desc{
+        font-size:11.5px;
+    }
+
+    .dev-social{
+        margin-top:2px;
+        font-size:12px;
+    }
+
     .stats-grid{
         grid-template-columns:repeat(2,1fr);
+        gap:10px;
     }
-    .gauge-wrap{
-        width:230px;
-        height:230px;
+
+    .test-panel{
+        padding:22px 16px;
     }
+
+    .gauge-box{
+        width:210px;
+        height:210px;
+    }
+
     .speed-value{
-        font-size:44px;
-    }
-    .test-card{
-        padding:22px 14px;
-    }
-    .dev-card{
-        flex-direction:column;
-        text-align:center;
-    }
-    .dev-profile{
-        flex-direction:column;
-    }
-    .theme-label{
-        display:none;
+        font-size:42px;
     }
 }
 </style>
@@ -502,98 +527,98 @@ body.dark-mode .dev-role{
             <div class="brand-icon"><i class="fa-solid fa-gauge-high"></i></div>
             <div>PULSE<span>SPEED</span></div>
         </div>
-        <button class="theme-btn" id="themeBtn" aria-label="Toggle Dark or Light Mode">
-            <i class="fa-solid fa-moon"></i>
-            <span class="theme-label" id="themeLabel">Dark Mode</span>
+        <button class="theme-btn" id="themeBtn">
+            <i class="fa-solid fa-sun"></i>
+            <span id="themeText">Light Mode</span>
         </button>
     </header>
 
-    <main class="test-card">
-        <div class="status-row">
-            <div class="tier-pill">
-                <i class="fa-solid fa-bolt"></i>
-                <span id="tierText">Ready for 30s Test</span>
+    <main class="main-layout">
+        <!-- LEFT: DEVELOPER CARD -->
+        <section class="dev-panel">
+            <div class="dev-img-container">
+                <img src="https://i.postimg.cc/Bn9tpGBq/Gemini-Generated-Image-19ce971447d2d85f.png" alt="vipinvishwakarma261">
+                <div class="dev-overlay">
+                    <div class="dev-tag">DEVELOPER</div>
+                    <div class="dev-name">vipinvishwakarma261</div>
+                    <div class="dev-desc">Lead Developer • Pulse Speed</div>
+                    <a href="https://www.instagram.com/vipinvishwakarma261/" target="_blank" rel="noopener" class="dev-social">
+                        <i class="fa-brands fa-instagram"></i> @vipinvishwakarma261
+                    </a>
+                </div>
             </div>
-            <div class="timer-pill">
-                <i class="fa-regular fa-clock"></i>
-                <span id="timerText">30s</span>
-            </div>
-        </div>
+        </section>
 
-        <div class="progress-wrap">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <div class="gauge-wrap">
-            <svg class="gauge-svg" viewBox="0 0 220 220">
-                <circle class="gauge-track" cx="110" cy="110" r="92" stroke-dasharray="433.5 578" />
-                <circle class="gauge-progress" id="gaugeArc" cx="110" cy="110" r="92"
-                    stroke-dasharray="433.5 578" stroke-dashoffset="433.5" />
-            </svg>
-            <div class="gauge-center">
-                <div class="speed-value" id="mainSpeed">0.0</div>
-                <div class="speed-unit">MBPS</div>
-                <div class="phase-label" id="phaseText">IDLE</div>
+        <!-- RIGHT: SPEED TEST INTERFACE -->
+        <section class="test-panel">
+            <div class="test-header">
+                <div class="status-pill">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="display:none;" id="spinIcon"></i>
+                    <i class="fa-solid fa-bolt" id="boltIcon"></i>
+                    <span id="statusText">READY FOR TEST</span>
+                </div>
+                <div class="timer-pill">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="timerText">60s</span>
+                </div>
             </div>
-        </div>
 
-        <button class="go-btn" id="startBtn">START 30s TEST</button>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
 
-        <div class="graph-box">
-            <canvas id="speedChart"></canvas>
-        </div>
+            <div class="gauge-box">
+                <svg class="gauge-svg" viewBox="0 0 220 220">
+                    <circle class="gauge-track" cx="110" cy="110" r="92" stroke-dasharray="433.5 578" />
+                    <circle class="gauge-progress" id="gaugeArc" cx="110" cy="110" r="92"
+                        stroke-dasharray="433.5 578" stroke-dashoffset="433.5" />
+                </svg>
+                <div class="gauge-center">
+                    <div class="speed-value" id="mainSpeed">0.0</div>
+                    <div class="speed-unit">MBPS</div>
+                    <div class="phase-text" id="phaseText">IDLE</div>
+                </div>
+            </div>
 
-        <div class="stats-grid">
-            <div class="stat-item">
-                <div class="stat-label"><i class="fa-solid fa-wave-square"></i> Ping</div>
-                <div class="stat-val" id="pingVal">-- <span>ms</span></div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label"><i class="fa-solid fa-shuffle"></i> Jitter</div>
-                <div class="stat-val" id="jitterVal">-- <span>ms</span></div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label"><i class="fa-solid fa-arrow-down"></i> Download</div>
-                <div class="stat-val" id="dlVal">-- <span>Mbps</span></div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-label"><i class="fa-solid fa-arrow-up"></i> Upload</div>
-                <div class="stat-val" id="ulVal">-- <span>Mbps</span></div>
-            </div>
-        </div>
+            <button class="go-btn" id="startBtn">
+                <i class="fa-solid fa-play"></i> START 60s TEST
+            </button>
 
-        <div class="color-legend">
-            <div class="legend-chip"><span class="dot" style="background:#facc15"></span> 0–10 Mbps (Yellow)</div>
-            <div class="legend-chip"><span class="dot" style="background:#a3e635"></span> 10–50 Mbps (Yellow-Green)</div>
-            <div class="legend-chip"><span class="dot" style="background:#4ade80"></span> 50–100 Mbps (Neon Green)</div>
-            <div class="legend-chip"><span class="dot" style="background:#2dd4bf"></span> 100+ Mbps (Neon Teal)</div>
-        </div>
+            <div class="graph-box">
+                <canvas id="speedChart"></canvas>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-lbl"><i class="fa-solid fa-wave-square"></i> Ping</div>
+                    <div class="stat-val" id="pingVal">-- <span>ms</span></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-lbl"><i class="fa-solid fa-shuffle"></i> Jitter</div>
+                    <div class="stat-val" id="jitterVal">-- <span>ms</span></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-lbl"><i class="fa-solid fa-arrow-down"></i> Download</div>
+                    <div class="stat-val" id="dlVal">-- <span>Mbps</span></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-lbl"><i class="fa-solid fa-arrow-up"></i> Upload</div>
+                    <div class="stat-val" id="ulVal">-- <span>Mbps</span></div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- DEVELOPER CARD -->
-    <section class="dev-card">
-        <div class="dev-profile">
-            <img src="https://i.postimg.cc/Bn9tpGBq/Gemini-Generated-Image-19ce971447d2d85f.png" alt="vipinvishwakarma261 Developer" class="dev-avatar">
-            <div>
-                <div class="dev-role"><i class="fa-solid fa-code"></i> Developed By</div>
-                <div class="dev-name">vipinvishwakarma261</div>
-            </div>
-        </div>
-        <a href="https://www.instagram.com/vipinvishwakarma261/" target="_blank" rel="noopener" class="dev-insta">
-            <i class="fa-brands fa-instagram"></i> Follow @vipinvishwakarma261
-        </a>
-    </section>
-
-    <div class="footer-note">
-        Real-time 30-second test powered by Cloudflare Edge CDN
-    </div>
+    <footer>
+        30s Download + 30s Upload • Real-Time Cloudflare Edge Speed Test
+    </footer>
 </div>
 
 <script>
 const startBtn     = document.getElementById("startBtn");
 const mainSpeed    = document.getElementById("mainSpeed");
 const phaseText    = document.getElementById("phaseText");
-const tierText     = document.getElementById("tierText");
+const statusText   = document.getElementById("statusText");
 const timerText    = document.getElementById("timerText");
 const progressFill = document.getElementById("progressFill");
 const gaugeArc     = document.getElementById("gaugeArc");
@@ -602,31 +627,25 @@ const jitterVal    = document.getElementById("jitterVal");
 const dlVal        = document.getElementById("dlVal");
 const ulVal        = document.getElementById("ulVal");
 const themeBtn     = document.getElementById("themeBtn");
-const themeLabel   = document.getElementById("themeLabel");
+const themeText    = document.getElementById("themeText");
+const spinIcon     = document.getElementById("spinIcon");
+const boltIcon     = document.getElementById("boltIcon");
 
 const ARC_LEN = 433.5;
 const MAX_SCALE = 200;
-const DL_DURATION_MS = 15000; // 15 seconds download
-const UL_DURATION_MS = 15000; // 15 seconds upload
-const TOTAL_DURATION_S = 30;
+const DL_DURATION_MS = 30000; // 30 seconds Download
+const UL_DURATION_MS = 30000; // 30 seconds Upload
+const TOTAL_DURATION_S = 60;
 
-// Theme Toggle (Light by default, saves preference)
-const themeIcon = themeBtn.querySelector("i");
-if (localStorage.getItem("pulse-theme") === "dark") {
-    document.body.classList.add("dark-mode");
-    themeIcon.classList.replace("fa-moon", "fa-sun");
-    themeLabel.textContent = "Light Mode";
-}
-
+// Theme Toggle (Dark by default)
 themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    const isDark = document.body.classList.contains("dark-mode");
-    themeIcon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
-    localStorage.setItem("pulse-theme", isDark ? "dark" : "light");
+    document.body.classList.toggle("light-mode");
+    const isLight = document.body.classList.contains("light-mode");
+    themeBtn.querySelector("i").className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    themeText.textContent = isLight ? "Dark Mode" : "Light Mode";
 });
 
-// Canvas Graph
+// Canvas Live Chart
 const canvas = document.getElementById("speedChart");
 const ctx = canvas.getContext("2d");
 let graphPoints = [];
@@ -645,7 +664,7 @@ function drawGraph() {
     ctx.clearRect(0, 0, w, h);
     if (graphPoints.length < 2) return;
 
-    const accent = getComputedStyle(document.body).getPropertyValue("--accent-bright").trim();
+    const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
     const maxVal = Math.max(15, ...graphPoints) * 1.25;
     const step = w / Math.max(1, graphPoints.length - 1);
 
@@ -658,49 +677,53 @@ function drawGraph() {
     });
 
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 2.5;
     ctx.lineJoin = "round";
     ctx.stroke();
 
     ctx.lineTo((graphPoints.length - 1) * step, h);
     ctx.lineTo(0, h);
     ctx.closePath();
-    ctx.fillStyle = accent + "28";
+    ctx.fillStyle = accent + "20";
     ctx.fill();
 }
 
-function applySpeedColor(mbps) {
-    document.body.classList.remove("tier-slow", "tier-mid", "tier-fast", "tier-ultra");
-    if (mbps < 10) {
-        document.body.classList.add("tier-slow");
-        tierText.textContent = "0–10 Mbps • Amber Yellow";
-    } else if (mbps < 50) {
-        document.body.classList.add("tier-mid");
-        tierText.textContent = "10–50 Mbps • Yellow-Green";
-    } else if (mbps < 100) {
-        document.body.classList.add("tier-fast");
-        tierText.textContent = "50–100 Mbps • Neon Green";
-    } else {
-        document.body.classList.add("tier-ultra");
-        tierText.textContent = "100+ Mbps • Neon Teal";
-    }
+// Counting up slowly from 1.0 to Target Speed over time
+function smoothAnimateTo(target, durationMs, onUpdate) {
+    return new Promise((resolve) => {
+        const start = performance.now();
+        const startVal = Math.max(1.0, parseFloat(mainSpeed.textContent) || 1.0);
+        function step(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / durationMs, 1);
+            // Ease out cubic so it climbs naturally
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = startVal + (target - startVal) * ease;
+            onUpdate(current);
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                resolve();
+            }
+        }
+        requestAnimationFrame(step);
+    });
 }
 
-function updateGauge(mbps) {
+function updateGaugeValue(mbps) {
     const safeMbps = Math.max(0, mbps);
     mainSpeed.textContent = safeMbps.toFixed(1);
     const ratio = Math.min(safeMbps / MAX_SCALE, 1);
-    const curved = Math.pow(ratio, 0.72);
+    const curved = Math.pow(ratio, 0.75);
     gaugeArc.style.strokeDashoffset = ARC_LEN * (1 - curved);
-    applySpeedColor(safeMbps);
     graphPoints.push(safeMbps);
-    if (graphPoints.length > 75) graphPoints.shift();
+    if (graphPoints.length > 80) graphPoints.shift();
     drawGraph();
 }
 
-// Live 30s countdown helper
+// 60-Second Timer
 let timerInterval = null;
-function startCountdown() {
+function startTimer() {
     let elapsed = 0;
     progressFill.style.width = "0%";
     timerText.textContent = `${TOTAL_DURATION_S}s`;
@@ -713,16 +736,16 @@ function startCountdown() {
     }, 200);
 }
 
-// 1. Ping & Jitter
+// Ping & Jitter Test
 async function measurePing() {
     phaseText.textContent = "PINGING...";
+    statusText.textContent = "MEASURING PING";
     const times = [];
     for (let i = 0; i < 6; i++) {
         const start = performance.now();
         try {
             await fetch(`https://speed.cloudflare.com/__down?bytes=0&t=${Date.now()}-${i}`, { cache: "no-store" });
-            const rtt = performance.now() - start;
-            if (i > 0) times.push(rtt);
+            times.push(performance.now() - start);
         } catch (e) {}
     }
     if (!times.length) return;
@@ -735,19 +758,16 @@ async function measurePing() {
     jitterVal.innerHTML = `${jitter.toFixed(1)} <span>ms</span>`;
 }
 
-// 2. Continuous 15-Second Download Test
-async function measureDownload15s() {
-    phaseText.textContent = "DOWNLOADING (15s)...";
-    graphPoints = [];
+// 30-Second Download
+async function measureDownload30s() {
+    phaseText.textContent = "DOWNLOAD";
+    statusText.textContent = "TESTING DOWNLOAD (30s)";
     const startTime = performance.now();
     let totalBytes = 0;
 
     while (performance.now() - startTime < DL_DURATION_MS) {
-        const remainingMs = DL_DURATION_MS - (performance.now() - startTime);
-        if (remainingMs <= 100) break;
-
         try {
-            const resp = await fetch(`https://speed.cloudflare.com/__down?bytes=20000000&r=${Math.random()}`, { cache: "no-store" });
+            const resp = await fetch(`https://speed.cloudflare.com/__down?bytes=15000000&r=${Math.random()}`, { cache: "no-store" });
             const reader = resp.body.getReader();
 
             while (true) {
@@ -757,7 +777,7 @@ async function measureDownload15s() {
                 const elapsedSec = (performance.now() - startTime) / 1000;
                 if (elapsedSec > 0.2) {
                     const mbps = (totalBytes * 8) / elapsedSec / 1_000_000;
-                    updateGauge(mbps);
+                    updateGaugeValue(mbps);
                     dlVal.innerHTML = `${mbps.toFixed(1)} <span>Mbps</span>`;
                 }
                 if (performance.now() - startTime >= DL_DURATION_MS) {
@@ -770,20 +790,20 @@ async function measureDownload15s() {
         }
     }
 
-    const totalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
-    const finalDl = (totalBytes * 8) / totalSec / 1_000_000;
+    const finalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
+    const finalDl = (totalBytes * 8) / finalSec / 1_000_000;
+    await smoothAnimateTo(finalDl, 800, updateGaugeValue);
     dlVal.innerHTML = `${finalDl.toFixed(1)} <span>Mbps</span>`;
-    updateGauge(finalDl);
     return finalDl;
 }
 
-// 3. Continuous 15-Second Upload Test
-async function measureUpload15s() {
-    phaseText.textContent = "UPLOADING (15s)...";
+// 30-Second Upload
+async function measureUpload30s() {
+    phaseText.textContent = "UPLOAD";
+    statusText.textContent = "TESTING UPLOAD (30s)";
     graphPoints = [];
     const startTime = performance.now();
-    const chunkSize = 2 * 1024 * 1024; // 2 MB per request
-    const payload = new Uint8Array(chunkSize);
+    const payload = new Uint8Array(2 * 1024 * 1024);
     let totalUploaded = 0;
 
     while (performance.now() - startTime < UL_DURATION_MS) {
@@ -800,7 +820,7 @@ async function measureUpload15s() {
                     const elapsedSec = (performance.now() - startTime) / 1000;
                     if (elapsedSec > 0.2) {
                         const mbps = (totalUploaded * 8) / elapsedSec / 1_000_000;
-                        updateGauge(mbps);
+                        updateGaugeValue(mbps);
                         ulVal.innerHTML = `${mbps.toFixed(1)} <span>Mbps</span>`;
                     }
                     if (performance.now() - startTime >= UL_DURATION_MS) {
@@ -816,39 +836,47 @@ async function measureUpload15s() {
         });
     }
 
-    const totalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
-    const finalUl = (totalUploaded * 8) / totalSec / 1_000_000;
+    const finalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
+    const finalUl = (totalUploaded * 8) / finalSec / 1_000_000;
+    await smoothAnimateTo(finalUl, 800, updateGaugeValue);
     ulVal.innerHTML = `${finalUl.toFixed(1)} <span>Mbps</span>`;
     return finalUl;
 }
 
 startBtn.addEventListener("click", async () => {
     startBtn.disabled = true;
-    startBtn.textContent = "TESTING (30s)...";
+    startBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> TESTING...`;
+    spinIcon.style.display = "inline-block";
+    boltIcon.style.display = "none";
+
     graphPoints = [];
     pingVal.innerHTML = `-- <span>ms</span>`;
     jitterVal.innerHTML = `-- <span>ms</span>`;
     dlVal.innerHTML = `-- <span>Mbps</span>`;
     ulVal.innerHTML = `-- <span>Mbps</span>`;
+    updateGaugeValue(1.0);
 
-    startCountdown();
+    startTimer();
 
     try {
         await measurePing();
-        const dlSpeed = await measureDownload15s();
-        await measureUpload15s();
+        const dlSpeed = await measureDownload30s();
+        await measureUpload30s();
 
-        updateGauge(dlSpeed);
+        await smoothAnimateTo(dlSpeed, 600, updateGaugeValue);
         phaseText.textContent = "COMPLETE";
+        statusText.textContent = "TEST COMPLETE";
         progressFill.style.width = "100%";
         timerText.textContent = "Done";
     } catch (e) {
         phaseText.textContent = "ERROR";
-        tierText.textContent = "Check internet connection";
+        statusText.textContent = "TEST FAILED";
     } finally {
         clearInterval(timerInterval);
+        spinIcon.style.display = "none";
+        boltIcon.style.display = "inline-block";
         startBtn.disabled = false;
-        startBtn.textContent = "TEST AGAIN";
+        startBtn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> TEST AGAIN`;
     }
 });
 </script>
