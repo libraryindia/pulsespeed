@@ -149,7 +149,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 8px 4px;
     <section class="card test-card" aria-label="Internet speed test">
       <div class="test-top">
         <div class="status" aria-live="polite"><span class="status-dot" id="statusDot"></span><span id="statusText">READY FOR TEST</span></div>
-        <div class="timer" id="timerText">60s TEST</div>
+        <div class="timer" id="timerText">30s TEST</div>
       </div>
       <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 
@@ -201,7 +201,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 8px 4px;
     <p class="provider-hint">Provider details are looked up using your public IP address. If you use a VPN or proxy, the displayed provider and location may belong to that service. Location is approximate, not your exact address.</p>
   </section>
 
-  <footer>Download and upload are measured from this browser to Cloudflare's speed-test endpoint. Actual results can vary with Wi-Fi, device load, server route and network conditions.</footer>
+  <footer>15-second download and 15-second upload are measured from this browser to Cloudflare's speed-test endpoint. Actual results can vary with Wi-Fi, device load, server route and network conditions.</footer>
 </div>
 
 <script>
@@ -209,8 +209,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 8px 4px;
 const $ = id => document.getElementById(id);
 const ARC_LENGTH = 433.5;
 const MAX_GAUGE_MBPS = 1000;
-const DOWNLOAD_MS = 30000;
-const UPLOAD_MS = 30000;
+const DOWNLOAD_MS = 15000;
+const UPLOAD_MS = 15000;
 const TOTAL_TEST_MS = DOWNLOAD_MS + UPLOAD_MS;
 const DOWNLOAD_URL = "https://speed.cloudflare.com/__down";
 const UPLOAD_URL = "https://speed.cloudflare.com/__up";
@@ -231,6 +231,8 @@ function setGauge(mbps) {
   $("mainSpeed").textContent = value >= 1000 ? Math.round(value).toString() : value.toFixed(1);
   const ratio = Math.min(value / MAX_GAUGE_MBPS, 1);
   $("gaugeArc").style.strokeDashoffset = String(ARC_LENGTH * (1 - Math.pow(ratio, .72)));
+  const hue = Math.round(ratio * 275);
+  $("gaugeArc").style.stroke = `hsl(${hue}, 92%, 56%)`;
 }
 function setStatus(status, phase) {
   $("statusText").textContent = status;
@@ -448,7 +450,7 @@ async function runTest(){
   startBtn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> TESTING…';
   $("statusDot").style.animation="pulse 1s infinite";
   $("resultNote").textContent="Testing your connection. Keep this tab open until the test finishes.";
-  $("progressFill").style.width="0%";$("timerText").textContent="60s LEFT";
+  $("progressFill").style.width="0%";$("timerText").textContent="30s LEFT";
   setGauge(0);setStat("pingVal","--","ms");setStat("jitterVal","--","ms");
   setStat("dlVal","--","Mbps");setStat("ulVal","--","Mbps");
   resetChart();
