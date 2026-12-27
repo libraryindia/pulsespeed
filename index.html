@@ -11,7 +11,6 @@
 
 <style>
 :root{
-    /* DEFAULT DARK MODE */
     --bg: #080d14;
     --card: #0e1823;
     --surface: #142332;
@@ -22,6 +21,9 @@
     --accent-glow: rgba(20, 184, 166, 0.35);
     --accent-bg: rgba(20, 184, 166, 0.12);
     --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    --candle-up: #10b981;
+    --candle-down: #ef4444;
+    --grid-line: rgba(255, 255, 255, 0.06);
 }
 
 body.light-mode{
@@ -35,6 +37,9 @@ body.light-mode{
     --accent-glow: rgba(13, 148, 136, 0.25);
     --accent-bg: rgba(13, 148, 136, 0.08);
     --card-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+    --candle-up: #059669;
+    --candle-down: #dc2626;
+    --grid-line: rgba(15, 23, 42, 0.07);
 }
 
 *{
@@ -154,7 +159,7 @@ header{
 .dev-img-container{
     position:relative;
     flex:1;
-    min-height:380px;
+    min-height:420px;
     background:#070d14;
 }
 
@@ -162,7 +167,7 @@ header{
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:top center;
+    object-position:50% 18%;
     display:block;
 }
 
@@ -171,7 +176,7 @@ header{
     bottom:0;
     left:0;
     right:0;
-    background:linear-gradient(to top, rgba(14,24,35,0.98) 0%, rgba(14,24,35,0.7) 50%, transparent 100%);
+    background:linear-gradient(to top, rgba(14,24,35,0.98) 0%, rgba(14,24,35,0.72) 55%, transparent 100%);
     padding:26px 24px;
     display:flex;
     flex-direction:column;
@@ -179,7 +184,7 @@ header{
 }
 
 body.light-mode .dev-overlay{
-    background:linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+    background:linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.78) 55%, transparent 100%);
 }
 
 .dev-tag{
@@ -209,8 +214,9 @@ body.light-mode .dev-overlay{
     display:inline-flex;
     align-items:center;
     gap:8px;
-    margin-top:10px;
+    margin-top:8px;
     color:var(--text);
+    text-decoration:none;
     font-size:14px;
     font-weight:600;
 }
@@ -229,7 +235,7 @@ body.light-mode .dev-overlay{
     box-shadow:var(--card-shadow);
     display:flex;
     flex-direction:column;
-    gap:20px;
+    gap:18px;
     text-align:center;
     transition:0.4s;
 }
@@ -238,6 +244,7 @@ body.light-mode .dev-overlay{
     display:flex;
     align-items:center;
     justify-content:center;
+    flex-wrap:wrap;
     gap:10px;
 }
 
@@ -271,8 +278,8 @@ body.light-mode .dev-overlay{
 /* GAUGE */
 .gauge-box{
     position:relative;
-    width:250px;
-    height:250px;
+    width:245px;
+    height:245px;
     margin:0 auto;
     display:flex;
     align-items:center;
@@ -298,7 +305,7 @@ body.light-mode .dev-overlay{
     stroke-width:14;
     stroke-linecap:round;
     filter:drop-shadow(0 0 8px var(--accent-glow));
-    transition:stroke-dashoffset 0.12s linear;
+    transition:stroke-dashoffset 0.14s ease-out;
 }
 
 .gauge-center{
@@ -339,7 +346,7 @@ body.light-mode .dev-overlay{
 /* PROGRESS BAR */
 .progress-bar-container{
     width:100%;
-    max-width:380px;
+    max-width:390px;
     height:6px;
     background:var(--surface);
     border-radius:10px;
@@ -382,23 +389,25 @@ body.light-mode .dev-overlay{
     transform:none;
 }
 
-/* GRAPH */
+/* TRADING CANDLESTICK GRAPH */
 .graph-box{
     width:100%;
-    height:80px;
-    background:rgba(0, 0, 0, 0.15);
+    height:112px;
+    background:rgba(0, 0, 0, 0.22);
     border:1px solid var(--border);
     border-radius:14px;
     overflow:hidden;
+    position:relative;
 }
 
 body.light-mode .graph-box{
-    background:rgba(0, 0, 0, 0.02);
+    background:rgba(15, 23, 42, 0.03);
 }
 
 canvas#speedChart{
     width:100%;
     height:100%;
+    display:block;
 }
 
 /* METRICS GRID */
@@ -446,55 +455,39 @@ footer{
 }
 
 /* ==============================================
-   MOBILE & TABLET RESPONSIVE (DEDICATED VIEW)
+   MOBILE VIEW (2 SEPARATE CARDS, NO ROUND PHOTO)
    ============================================== */
 @media(max-width:850px){
+    .wrapper{
+        padding:16px 14px 32px;
+        gap:16px;
+    }
+
     .main-layout{
         grid-template-columns:1fr;
-        gap:18px;
+        gap:16px;
     }
 
     .dev-panel{
-        flex-direction:row;
-        align-items:center;
-        padding:14px;
+        border-radius:22px;
     }
 
     .dev-img-container{
-        width:70px;
-        height:70px;
-        min-height:70px;
-        flex:none;
-        border-radius:50%;
-        border:2px solid var(--accent);
-        overflow:hidden;
+        min-height:260px;
+        max-height:310px;
+        border-radius:0;
+    }
+
+    .dev-img-container img{
+        object-position:50% 15%;
     }
 
     .dev-overlay{
-        position:static;
-        background:none;
-        padding:0 0 0 14px;
-        flex:1;
-        justify-content:center;
-    }
-
-    .dev-tag{
-        padding:3px 7px;
-        font-size:9px;
-        margin-bottom:2px;
+        padding:20px 18px;
     }
 
     .dev-name{
-        font-size:16px;
-    }
-
-    .dev-desc{
-        font-size:11.5px;
-    }
-
-    .dev-social{
-        margin-top:2px;
-        font-size:12px;
+        font-size:19px;
     }
 
     .stats-grid{
@@ -503,16 +496,21 @@ footer{
     }
 
     .test-panel{
-        padding:22px 16px;
+        padding:22px 15px;
+        border-radius:22px;
     }
 
     .gauge-box{
-        width:210px;
-        height:210px;
+        width:215px;
+        height:215px;
     }
 
     .speed-value{
-        font-size:42px;
+        font-size:44px;
+    }
+
+    .graph-box{
+        height:104px;
     }
 }
 </style>
@@ -534,7 +532,7 @@ footer{
     </header>
 
     <main class="main-layout">
-        <!-- LEFT: DEVELOPER CARD -->
+        <!-- LEFT / TOP CARD: DEVELOPER -->
         <section class="dev-panel">
             <div class="dev-img-container">
                 <img src="https://i.postimg.cc/Bn9tpGBq/Gemini-Generated-Image-19ce971447d2d85f.png" alt="vipinvishwakarma261">
@@ -549,7 +547,7 @@ footer{
             </div>
         </section>
 
-        <!-- RIGHT: SPEED TEST INTERFACE -->
+        <!-- RIGHT / BOTTOM CARD: SPEED TEST -->
         <section class="test-panel">
             <div class="test-header">
                 <div class="status-pill">
@@ -633,8 +631,8 @@ const boltIcon     = document.getElementById("boltIcon");
 
 const ARC_LEN = 433.5;
 const MAX_SCALE = 200;
-const DL_DURATION_MS = 30000; // 30 seconds Download
-const UL_DURATION_MS = 30000; // 30 seconds Upload
+const DL_DURATION_MS = 30000;
+const UL_DURATION_MS = 30000;
 const TOTAL_DURATION_S = 60;
 
 // Theme Toggle (Dark by default)
@@ -643,82 +641,121 @@ themeBtn.addEventListener("click", () => {
     const isLight = document.body.classList.contains("light-mode");
     themeBtn.querySelector("i").className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
     themeText.textContent = isLight ? "Dark Mode" : "Light Mode";
+    drawCandles();
 });
 
-// Canvas Live Chart
+// Trading Candlestick Chart State
 const canvas = document.getElementById("speedChart");
 const ctx = canvas.getContext("2d");
-let graphPoints = [];
+let candles = [];
+let currentCandle = null;
+let lastTickTime = 0;
 
 function resizeCanvas() {
     canvas.width = canvas.offsetWidth * window.devicePixelRatio;
     canvas.height = canvas.offsetHeight * window.devicePixelRatio;
     ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    drawCandles();
 }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-function drawGraph() {
+function pushCandleTick(mbps) {
+    const val = Math.max(0.2, mbps);
+    const now = performance.now();
+
+    if (!currentCandle || now - lastTickTime > 750) {
+        if (currentCandle) {
+            candles.push(currentCandle);
+            if (candles.length > 42) candles.shift();
+        }
+        const openVal = currentCandle ? currentCandle.close : val;
+        currentCandle = { open: openVal, close: val, high: Math.max(openVal, val), low: Math.min(openVal, val) };
+        lastTickTime = now;
+    } else {
+        currentCandle.close = val;
+        currentCandle.high = Math.max(currentCandle.high, val);
+        currentCandle.low = Math.min(currentCandle.low, val);
+    }
+    drawCandles();
+}
+
+function drawCandles() {
     const w = canvas.offsetWidth;
     const h = canvas.offsetHeight;
     ctx.clearRect(0, 0, w, h);
-    if (graphPoints.length < 2) return;
 
-    const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim();
-    const maxVal = Math.max(15, ...graphPoints) * 1.25;
-    const step = w / Math.max(1, graphPoints.length - 1);
+    const styles = getComputedStyle(document.body);
+    const upColor = styles.getPropertyValue("--candle-up").trim();
+    const downColor = styles.getPropertyValue("--candle-down").trim();
+    const gridColor = styles.getPropertyValue("--grid-line").trim();
 
-    ctx.beginPath();
-    graphPoints.forEach((p, i) => {
-        const x = i * step;
-        const y = h - (p / maxVal) * (h - 14) - 6;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+    // Subtle trading grid lines
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    for (let r = 1; r <= 3; r++) {
+        const y = (h / 4) * r;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+    }
+
+    const list = currentCandle ? [...candles, currentCandle] : candles;
+    if (!list.length) return;
+
+    const maxVal = Math.max(12, ...list.map(c => c.high)) * 1.15;
+    const minVal = 0;
+    const slotW = w / 44;
+    const bodyW = Math.max(3, slotW * 0.62);
+
+    const toY = (v) => h - 10 - ((v - minVal) / (maxVal - minVal || 1)) * (h - 20);
+
+    list.forEach((c, i) => {
+        const x = 8 + i * slotW;
+        const isUp = c.close >= c.open;
+        const color = isUp ? upColor : downColor;
+
+        // Wick
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x + bodyW / 2, toY(c.high));
+        ctx.lineTo(x + bodyW / 2, toY(c.low));
+        ctx.stroke();
+
+        // Body
+        const yOpen = toY(c.open);
+        const yClose = toY(c.close);
+        const top = Math.min(yOpen, yClose);
+        const height = Math.max(2.5, Math.abs(yClose - yOpen));
+        ctx.fillStyle = color;
+        ctx.fillRect(x, top, bodyW, height);
     });
-
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.stroke();
-
-    ctx.lineTo((graphPoints.length - 1) * step, h);
-    ctx.lineTo(0, h);
-    ctx.closePath();
-    ctx.fillStyle = accent + "20";
-    ctx.fill();
 }
 
-// Counting up slowly from 1.0 to Target Speed over time
-function smoothAnimateTo(target, durationMs, onUpdate) {
-    return new Promise((resolve) => {
-        const start = performance.now();
-        const startVal = Math.max(1.0, parseFloat(mainSpeed.textContent) || 1.0);
-        function step(now) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / durationMs, 1);
-            // Ease out cubic so it climbs naturally
-            const ease = 1 - Math.pow(1 - progress, 3);
-            const current = startVal + (target - startVal) * ease;
-            onUpdate(current);
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                resolve();
-            }
-        }
-        requestAnimationFrame(step);
-    });
-}
-
-function updateGaugeValue(mbps) {
+function setGaugeDisplay(mbps) {
     const safeMbps = Math.max(0, mbps);
     mainSpeed.textContent = safeMbps.toFixed(1);
     const ratio = Math.min(safeMbps / MAX_SCALE, 1);
-    const curved = Math.pow(ratio, 0.75);
+    const curved = ratio === 0 ? 0 : Math.pow(ratio, 0.75);
     gaugeArc.style.strokeDashoffset = ARC_LEN * (1 - curved);
-    graphPoints.push(safeMbps);
-    if (graphPoints.length > 80) graphPoints.shift();
-    drawGraph();
+}
+
+function smoothAnimateTo(target, durationMs, onUpdate) {
+    return new Promise((resolve) => {
+        const start = performance.now();
+        const startVal = parseFloat(mainSpeed.textContent) || 0;
+        function step(now) {
+            const progress = Math.min((now - start) / durationMs, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = startVal + (target - startVal) * ease;
+            onUpdate(current);
+            if (progress < 1) requestAnimationFrame(step);
+            else resolve();
+        }
+        requestAnimationFrame(step);
+    });
 }
 
 // 60-Second Timer
@@ -736,7 +773,6 @@ function startTimer() {
     }, 200);
 }
 
-// Ping & Jitter Test
 async function measurePing() {
     phaseText.textContent = "PINGING...";
     statusText.textContent = "MEASURING PING";
@@ -758,7 +794,6 @@ async function measurePing() {
     jitterVal.innerHTML = `${jitter.toFixed(1)} <span>ms</span>`;
 }
 
-// 30-Second Download
 async function measureDownload30s() {
     phaseText.textContent = "DOWNLOAD";
     statusText.textContent = "TESTING DOWNLOAD (30s)";
@@ -777,7 +812,8 @@ async function measureDownload30s() {
                 const elapsedSec = (performance.now() - startTime) / 1000;
                 if (elapsedSec > 0.2) {
                     const mbps = (totalBytes * 8) / elapsedSec / 1_000_000;
-                    updateGaugeValue(mbps);
+                    setGaugeDisplay(mbps);
+                    pushCandleTick(mbps);
                     dlVal.innerHTML = `${mbps.toFixed(1)} <span>Mbps</span>`;
                 }
                 if (performance.now() - startTime >= DL_DURATION_MS) {
@@ -792,16 +828,12 @@ async function measureDownload30s() {
 
     const finalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
     const finalDl = (totalBytes * 8) / finalSec / 1_000_000;
-    await smoothAnimateTo(finalDl, 800, updateGaugeValue);
     dlVal.innerHTML = `${finalDl.toFixed(1)} <span>Mbps</span>`;
-    return finalDl;
 }
 
-// 30-Second Upload
 async function measureUpload30s() {
     phaseText.textContent = "UPLOAD";
     statusText.textContent = "TESTING UPLOAD (30s)";
-    graphPoints = [];
     const startTime = performance.now();
     const payload = new Uint8Array(2 * 1024 * 1024);
     let totalUploaded = 0;
@@ -820,7 +852,8 @@ async function measureUpload30s() {
                     const elapsedSec = (performance.now() - startTime) / 1000;
                     if (elapsedSec > 0.2) {
                         const mbps = (totalUploaded * 8) / elapsedSec / 1_000_000;
-                        updateGaugeValue(mbps);
+                        setGaugeDisplay(mbps);
+                        pushCandleTick(mbps);
                         ulVal.innerHTML = `${mbps.toFixed(1)} <span>Mbps</span>`;
                     }
                     if (performance.now() - startTime >= UL_DURATION_MS) {
@@ -838,9 +871,7 @@ async function measureUpload30s() {
 
     const finalSec = Math.max(0.2, (performance.now() - startTime) / 1000);
     const finalUl = (totalUploaded * 8) / finalSec / 1_000_000;
-    await smoothAnimateTo(finalUl, 800, updateGaugeValue);
     ulVal.innerHTML = `${finalUl.toFixed(1)} <span>Mbps</span>`;
-    return finalUl;
 }
 
 startBtn.addEventListener("click", async () => {
@@ -849,26 +880,32 @@ startBtn.addEventListener("click", async () => {
     spinIcon.style.display = "inline-block";
     boltIcon.style.display = "none";
 
-    graphPoints = [];
+    candles = [];
+    currentCandle = null;
+    lastTickTime = 0;
+    drawCandles();
+
     pingVal.innerHTML = `-- <span>ms</span>`;
     jitterVal.innerHTML = `-- <span>ms</span>`;
     dlVal.innerHTML = `-- <span>Mbps</span>`;
     ulVal.innerHTML = `-- <span>Mbps</span>`;
-    updateGaugeValue(1.0);
+    setGaugeDisplay(1.0);
 
     startTimer();
 
     try {
         await measurePing();
-        const dlSpeed = await measureDownload30s();
+        await measureDownload30s();
         await measureUpload30s();
 
-        await smoothAnimateTo(dlSpeed, 600, updateGaugeValue);
-        phaseText.textContent = "COMPLETE";
+        // Test complete hone par meter wapas 0 par reset
+        await smoothAnimateTo(0, 700, setGaugeDisplay);
+        phaseText.textContent = "ZEROED";
         statusText.textContent = "TEST COMPLETE";
         progressFill.style.width = "100%";
         timerText.textContent = "Done";
     } catch (e) {
+        await smoothAnimateTo(0, 400, setGaugeDisplay);
         phaseText.textContent = "ERROR";
         statusText.textContent = "TEST FAILED";
     } finally {
